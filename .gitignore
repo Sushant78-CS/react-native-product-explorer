@@ -73,3 +73,34 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Env files
+.env
+.env.local
+
+# VS Code
+.vscode/
+
+# React Native generated
+android/app/debug
+android/app/release
+
+# Mac metadata
+*.orig
+
+# Temporary
+tmp/
+temp/
+
+# Logs
+*.log
+
+# Android native builds
+android/.cxx/
+android/app/.cxx/
+
+# Metro cache
+.expo/
+
+android/.cxx/
+android/app/.cxx/
