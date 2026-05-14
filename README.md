@@ -52,7 +52,7 @@ src/
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/react-native-product-explorer.git
+git clone https://github.com/Sushant78-CS/react-native-product-explorer
 ```
 
 ---
@@ -86,32 +86,24 @@ BASE_URL=https://dummyjson.com
 ## 5. Start Metro Bundler
 
 ```bash
-npm start
+npx react-native start
 ```
 
 ---
 
 ## 6. Run the Application
 
-### Start Metro Bundler
-
-```bash
-npx react-native start
-```
-
-### Run Android Application
+### Android
 
 ```bash
 npx react-native run-android
 ```
 
-### Run iOS Application
+### iOS
 
 ```bash
 npx react-native run-ios
 ```
----
-
 # Build Release APK
 
 To generate the production APK:
@@ -199,17 +191,23 @@ Given additional time, the following improvements would be implemented:
 Add demo video link here.
 
 ```txt
-https://your-demo-video-link
+https://drive.google.com/file/d/1sI-xxgPkhnuCu6g0Zppbv3Gu92foLZeH/view?usp=sharing
 ```
 
 ---
 
 # APK Download
 
-Add APK download link here.
+## GitHub Release
 
 ```txt
-https://your-apk-download-link
+https://github.com/Sushant78-CS/react-native-product-explorer/releases/tag/v1.0.0
+```
+
+## Google Drive APK
+
+```txt
+https://drive.google.com/file/d/1jNfS3DvLxLwgoJA04xOJYVNN2cV1647h/view?usp=sharing
 ```
 
 ---
