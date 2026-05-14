@@ -1,12 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 import favoriteReducer from './slice/favoriteSlice';
-import productReducer from './slice/prooductSlice';
+import cartReducer from './slice/cartSlice';
 
 export const store = configureStore({
-  reducer: {
-    product: productReducer,
-    favorite: favoriteReducer,
-  },
+    reducer: {
+        cart: cartReducer,
+        favorite: favoriteReducer,
+    },
 });
 
 export type RootState = ReturnType<typeof store.getState>;

@@ -1,97 +1,225 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# React Native Product Explorer
 
-# Getting Started
+A modern ecommerce-style mobile application built using **React Native CLI** and **TypeScript**.  
+The application demonstrates scalable mobile architecture, API integration, state management, local persistence, and optimized list rendering.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+# App Functionality
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+The application includes the following features:
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- Product listing using a public API
+- Infinite scroll pagination
+- Product search with debounce optimization
+- Add and remove favorite products
+- Cart management with quantity handling
+- Checkout flow with order success screen
+- Persistent local storage using AsyncStorage
+- Navigation between multiple screens
+- Loading and empty states handling
 
-```sh
-# Using npm
+---
+
+# Tech Stack
+
+- React Native CLI
+- TypeScript
+- Redux Toolkit
+- React Navigation
+- AsyncStorage
+- Axios
+
+---
+
+# Project Structure
+
+```txt
+src/
+ ├── api/              # API services and axios client
+ ├── components/       # Reusable UI components
+ ├── navigation/       # Navigation configuration
+ ├── screens/          # Application screens
+ ├── store/            # Redux store and slices
+ ├── types/            # TypeScript types
+ └── utils/            # Utility and storage helpers
+```
+
+---
+
+# Installation and Setup
+
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/your-username/react-native-product-explorer.git
+```
+
+---
+
+## 2. Navigate to the Project Directory
+
+```bash
+cd react-native-product-explorer
+```
+
+---
+
+## 3. Install Dependencies
+
+```bash
+npm install
+```
+
+---
+
+## 4. Configure Environment Variables
+
+Create a `.env` file in the root directory.
+
+```env
+BASE_URL=https://dummyjson.com
+```
+
+---
+
+## 5. Start Metro Bundler
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 6. Run the Application
 
-### Android
+### Start Metro Bundler
 
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+```bash
+npx react-native start
 ```
 
-### iOS
+### Run Android Application
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npx react-native run-android
 ```
 
-Then, and every time you update your native dependencies, run:
+### Run iOS Application
 
-```sh
-bundle exec pod install
+```bash
+npx react-native run-ios
+```
+---
+
+# Build Release APK
+
+To generate the production APK:
+
+```bash
+cd android
+./gradlew assembleRelease
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Generated APK location:
 
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+```txt
+android/app/build/outputs/apk/release/app-release.apk
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+# Key Technical Decisions
 
-## Step 3: Modify your app
+## Redux Toolkit
 
-Now that you have successfully run the app, let's make changes!
+Redux Toolkit was used for scalable and predictable global state management for:
+- favorites
+- cart management
+- application state handling
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+---
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## AsyncStorage Persistence
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+AsyncStorage was implemented to persist:
+- favorite products
+- cart items
 
-## Congratulations! :tada:
+This ensures data restoration after app restart.
 
-You've successfully run and modified your React Native App. :partying_face:
+---
 
-### Now what?
+## Debounced Search
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+Search functionality uses debounce logic to:
+- reduce unnecessary API calls
+- improve performance
+- enhance user experience
 
-# Troubleshooting
+---
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## Component-Based Architecture
 
-# Learn More
+Reusable components were created to improve:
+- code maintainability
+- scalability
+- UI consistency
 
-To learn more about React Native, take a look at the following resources:
+---
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## Pagination and Infinite Scrolling
+
+FlatList pagination was implemented to:
+- improve rendering performance
+- efficiently load large datasets
+- optimize memory usage
+
+---
+
+# Improvements With More Time
+
+Given additional time, the following improvements would be implemented:
+
+- Authentication and user accounts
+- Product detail screen
+- Category filtering and sorting
+- Dark mode support
+- Payment gateway integration
+- Unit and integration testing
+- Improved animations and transitions
+- Offline support
+- Better accessibility support
+- Backend integration for favorites and cart sync
+
+---
+
+# Demo Video
+
+Add demo video link here.
+
+```txt
+https://your-demo-video-link
+```
+
+---
+
+# APK Download
+
+Add APK download link here.
+
+```txt
+https://your-apk-download-link
+```
+
+---
+
+# Author
+
+Sushant Sonkamble
+
+---
+
+# License
+
+This project was developed for internship evaluation and learning purposes.

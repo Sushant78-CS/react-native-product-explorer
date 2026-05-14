@@ -1,6 +1,7 @@
 import axios from 'axios';
+import Config from 'react-native-config';
 
 export const client = axios.create({
-  baseURL: 'https://dummyjson.com',
-  timeout: 10000,
+    baseURL: Config.BASE_URL,
+    timeout: 5000,
 });

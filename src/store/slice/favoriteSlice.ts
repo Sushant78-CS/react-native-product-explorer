@@ -2,40 +2,38 @@ import { Product } from '../../types/product';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 interface FavoriteState {
-  items: Product[];
+    items: Product[];
 }
 
 const initialState: FavoriteState = {
-  items: [],
+    items: [],
 };
 
 export const favoriteSlice = createSlice({
-  name: 'favorite',
-  initialState,
-  reducers: {
-    addFavorite: (state, action: PayloadAction<Product>) => {
-      const isProductExist = state.items.find(
-        item => item.id === action.payload.id,
-      );
-      if (!isProductExist) {
-        state.items.push(action.payload);
-      }
-    },
-    removeFavorite: (state, action: PayloadAction<number>) => {
-      const isProductExist = state.items.find(
-        item => item.id === action.payload,
-      );
-      if (isProductExist) {
-        state.items = state.items.filter(item => item.id !== action.payload);
-      }
-    },
-    clearFavorite: state => {
-      state.items = [];
-    },
-  },
+    name: 'favorite',
+    initialState,
+    reducers: {
+        toggleFavorite: (state, action: PayloadAction<Product>) => {
+            const productId = action.payload.id;
+            const isFavorite = state.items.some(
+                item => item.id === productId,
+            );
+
+            if (isFavorite) {
+                state.items = state.items.filter(
+                    item => item.id !== productId,
+                );
+            } else {
+                state.items.push(action.payload);
+            }
+        },
+        hydrateFavorites: (state, action: PayloadAction<Product[]>) => {
+            state.items = action.payload;
+        }
+    }
 });
 
-export const { addFavorite, removeFavorite, clearFavorite } =
-  favoriteSlice.actions;
+export const { toggleFavorite, hydrateFavorites } =
+    favoriteSlice.actions;
 
 export default favoriteSlice.reducer;
